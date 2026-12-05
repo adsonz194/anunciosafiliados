@@ -60,7 +60,10 @@ function connect() {
       processQueue();
     }
   });
-  socket.on("error", () => {});
+  socket.on("error", (error) => {
+    const detail = error.code ? `${error.code}: ${error.message}` : error.message;
+    console.log(`Erro ao conectar o agente: ${detail}`);
+  });
   socket.on("close", (code, reason) => {
     const detail = reason?.length ? ` — ${String(reason)}` : "";
     console.log(`Conexão encerrada (${code})${detail}. Tentando novamente em ${Math.round(reconnectDelay / 1000)}s...`);
