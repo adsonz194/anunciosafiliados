@@ -61,8 +61,9 @@ function connect() {
     }
   });
   socket.on("error", () => {});
-  socket.on("close", () => {
-    console.log(`Conexão encerrada. Tentando novamente em ${Math.round(reconnectDelay / 1000)}s...`);
+  socket.on("close", (code, reason) => {
+    const detail = reason?.length ? ` — ${String(reason)}` : "";
+    console.log(`Conexão encerrada (${code})${detail}. Tentando novamente em ${Math.round(reconnectDelay / 1000)}s...`);
     setTimeout(connect, reconnectDelay);
     reconnectDelay = Math.min(reconnectDelay * 2, 30000);
   });
