@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6d28d9" />
+    <title>Anuncia AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">IA local · site acessível de qualquer lugar</p>
+        <h1>Cole o link.<br /><em>Publique a oferta.</em></h1>
+        <p class="intro">O Anuncia AI consulta as informações públicas do anúncio e cria a legenda pronta para WhatsApp, Instagram ou Telegram. No WhatsApp, o próprio link mostra a imagem da oferta.</p>
+        <p id="agent-status" class="agent-hint" aria-live="polite">Verificando conexão com a IA local…</p>
+      </section>
+      <section class="workspace single-workspace" aria-label="Gerador de anúncio">
+        <form id="ad-form" class="panel form-panel">
+          <div class="section-heading"><span>01</span><h2>Link da oferta</h2></div>
+          <label>Link de afiliado
+            <input id="affiliate-link" name="affiliateLink" type="url" placeholder="https://meli.la/... ou https://..." required autofocus />
+          </label>
+          <p class="field-help">Pode ser link curto ou a URL completa da oferta. O link será mantido exatamente como você colar.</p>
+          <div class="two-columns">
+            <label>Tom do anúncio
+              <select name="tone"><option value="direto">Achadinho direto</option><option value="elegante">Elegante</option><option value="amigável">Amigável</option><option value="urgente">Com senso de oportunidade</option></select>
+            </label>
+            <label>Para quem é? <small>(opcional)</small><input name="audience" type="text" placeholder="Ex.: quem busca tecnologia" /></label>
+          </div>
+          <button class="primary" type="submit"><span>Gerar anúncio</span><span aria-hidden="true">→</span></button>
+          <p class="privacy-note">A IA continua no seu computador. O site envia apenas o link e recebe a legenda pronta. Revise os dados antes de publicar.</p>
+        </form>
+        <section id="result" class="panel result-panel empty" aria-live="polite">
+          <div class="empty-state"><span class="spark">✦</span><h2>Sua legenda aparecerá aqui</h2><p>Cole um link de oferta para começar.</p></div>
+          <div class="result-content" hidden>
+            <div class="section-heading"><span>02</span><h2>Legenda pronta</h2></div>
+            <p id="offer-status" class="offer-status"></p>
+            <article class="copy-card"><pre class="formatted-copy" id="formatted-copy"></pre></article>
+            <div class="copy-actions"><button id="copy-button" class="secondary" type="button">Copiar legenda</button><button id="share-button" class="primary compact" type="button">Compartilhar no WhatsApp</button><button id="new-button" class="text-button" type="button">Gerar de novo</button></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

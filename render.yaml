@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: anuncia-ai
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AGENT_TOKEN
+        sync: false
+      - key: SITE_USERNAME
+        value: admin
+      - key: SITE_PASSWORD
+        sync: false
